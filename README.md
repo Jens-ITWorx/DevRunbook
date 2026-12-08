@@ -1,47 +1,32 @@
 # DevRunbook
 
 <p align="center"><img src="apps/web/src/app/icon.svg" width="72" alt="DevRunbook icon"></p>
-<p align="center"><strong>From a development request to a reviewable agent task.</strong></p>
-<p align="center"><a href="#how-it-works">Workflow</a> · <a href="#what-users-can-do">Features</a> · <a href="#quick-start-with-docker-compose">Quick start</a> · <a href="#architecture-and-safety">Architecture</a></p>
+<p align="center"><strong>Turn a development request into a reviewable Run Pack.</strong></p>
+<p align="center"><a href="#how-it-works">Workflow</a> · <a href="#quick-start-with-docker-compose">Self-hosting</a> · <a href="docs/operator-guide.md">Operator guide</a></p>
 
-DevRunbook is a self-hosted platform for turning development intent into
-structured, reusable and verifiable tasks for coding agents such as Codex. It
-combines a reviewed playbook, repository context, risk controls and validation
-requirements into a deterministic prompt or multi-file Run Pack.
+DevRunbook is a self-hosted workspace for preparing tasks for coding agents.
+Choose a versioned playbook, apply your repository's rules, and review the
+scope and checks before exporting the exact Markdown or a Run Pack.
 
-The platform helps developers stop rewriting the same instructions while
-keeping scope, provenance and evidence visible. It does **not** execute
-repository commands or write to your Git forge.
+![DevRunbook library with filters and versioned playbook cards in a demo workspace](docs/screenshots/playbook-library.png)
 
-![Conceptual illustration of a development request becoming a verified Run Pack](docs/screenshots/workflow-concept.png)
-
-*Conceptual workflow illustration; this is not a screenshot of the application.*
+_The built-in library contains 28 ready-to-use playbooks. Screenshots show the
+application running locally with its bundled catalog and a synthetic account._
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Intent[Development intent] --> Playbook[Reviewed playbook]
-    Profile[Repository profile] --> Composer[Task composer]
-    Playbook --> Composer
-    Composer --> Review[Compatibility and guardrail review]
-    Review --> Output[Immutable task or verified Run Pack]
-```
+1. **Pick a playbook.** Browse the built-in library or draft a team playbook in Prompt Lab.
+2. **Add repository context.** Use a local repository profile or import metadata through the optional read-only Gitea integration.
+3. **Review the task.** Check the inputs, protected paths, guardrails and validation requirements. Simple mode guides common tasks, while Expert mode exposes detailed controls.
+4. **Export the handoff.** Save an immutable task and export its exact Markdown or a verified Run Pack. You run the task in your own tooling.
 
-Choose a playbook, add a repository profile, describe the task, inspect the generated scope and validation requirements, then export the exact prompt or Run Pack for your coding agent. Simple mode guides common tasks; Expert mode exposes the detailed controls. The application keeps the authoring and review boundary visible before anything is handed to an agent.
+![DevRunbook task composer opened on the versioned root-cause bugfix playbook](docs/screenshots/task-composer.png)
 
-## What users can do
+_The composer pins a playbook version so you can review the same task inputs
+and requirements before handing it off._
 
-- Browse and search 28 built-in, versioned development playbooks.
-- Create reusable repository profiles with commands, protected paths and policies.
-- Compose tasks in a guided Simple flow or a detailed Expert flow.
-- Inspect compatibility, provenance, guardrails and prompt-lint results before generation.
-- Save immutable generated tasks and export exact Markdown or verified Run Pack archives.
-- Connect Gitea read-only to import bounded repository evidence while retaining useful local state during an outage.
-- Author and review private playbooks in Prompt Lab without making draft claims look validated.
-
-The interface supports Dutch and English presentation, keyboard navigation,
-reduced motion, light/dark themes and responsive desktop/mobile layouts.
+The interface supports English and Dutch, keyboard navigation, reduced motion,
+light and dark themes, and desktop and mobile layouts.
 
 ## Quick start with Docker Compose
 
@@ -127,8 +112,7 @@ and PostgreSQL as its only required data service. Important boundaries include:
 
 Start with the [product vision](docs/00-product-vision.md),
 [technical architecture](docs/06-technical-architecture.md) and
-[security threat model](docs/13-security-privacy-threat-model.md). Contributors
-should also read [`AGENTS.md`](AGENTS.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+[security threat model](docs/13-security-privacy-threat-model.md). See [the contributor guide](CONTRIBUTING.md) to work on DevRunbook.
 
 ## Project status
 

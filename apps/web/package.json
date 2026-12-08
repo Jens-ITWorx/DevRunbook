@@ -20,13 +20,13 @@
     "@devrunbook/integrations": "workspace:*",
     "@devrunbook/repository-intel": "workspace:*",
     "@devrunbook/ui": "workspace:*",
-    "better-auth": "1.6.25",
+    "better-auth": "1.7.7",
     "lucide-react": "1.27.0",
-    "next": "16.3.6",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "yaml": "2.9.0",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",

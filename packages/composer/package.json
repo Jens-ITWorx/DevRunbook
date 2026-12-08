@@ -15,7 +15,7 @@
   "dependencies": {
     "@devrunbook/domain": "workspace:*",
     "@devrunbook/repository-intel": "workspace:*",
-    "handlebars": "4.7.9"
+    "handlebars": "4.7.10"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
