@@ -1,0 +1,272 @@
+{
+  "canonicalHeadings": [
+    "Mission",
+    "Repository context",
+    "Required reconnaissance",
+    "Scope",
+    "Constraints and guardrails",
+    "Autonomy and decision policy",
+    "Execution workflow",
+    "Validation plan",
+    "Failure and recovery behavior",
+    "Completion contract",
+    "Final reporting format"
+  ],
+  "count": 28,
+  "fixtures": [
+    {
+      "exampleFile": "content/playbooks/accessibility-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "9fff55026cfce3ea8c9995faddba7d0378c8edcd311185b99dc3a4f11f229eaa",
+      "sizeBytes": 7371,
+      "slug": "accessibility-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/agents-instructions/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "02437c9686948e9dce3f64785078656435e930b16a5ed13c16a49b13f40db99d",
+      "sizeBytes": 6513,
+      "slug": "agents-instructions"
+    },
+    {
+      "exampleFile": "content/playbooks/api-endpoint/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "b74673fcc3347d93d5d0f7931a3cd52572a5efbf78b9533afa646eac3e2f16e1",
+      "sizeBytes": 7774,
+      "slug": "api-endpoint"
+    },
+    {
+      "exampleFile": "content/playbooks/backup-restore-validation/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "af42633cab53a064246bd8f8ebdee2ca012c7374520f648ac71a1f48d043b43b",
+      "sizeBytes": 7435,
+      "slug": "backup-restore-validation"
+    },
+    {
+      "exampleFile": "content/playbooks/branch-protection-plan/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "edb619dc8ea005c1d9fd4d16dbeef44d972e7d4780ce196ad880d4d39372f21a",
+      "sizeBytes": 6368,
+      "slug": "branch-protection-plan"
+    },
+    {
+      "exampleFile": "content/playbooks/build-failure-recovery/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "6e7c3e52ba3bd4e2e78bddd133a8d02031f9d4a173d4ec0da6c877862efcf2d8",
+      "sizeBytes": 7547,
+      "slug": "build-failure-recovery"
+    },
+    {
+      "exampleFile": "content/playbooks/clean-room-validation/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "dbd5e676892503899b5699d51211ab60379af089f83746448a8dfddc0315eae9",
+      "sizeBytes": 7892,
+      "slug": "clean-room-validation"
+    },
+    {
+      "exampleFile": "content/playbooks/docker-self-hosting-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "d1ef02d1a439cfb9ebad05c0a36d089b2c39993aa02f63756048ddceda39d106",
+      "sizeBytes": 7575,
+      "slug": "docker-self-hosting-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/error-handling-hardening/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "2e4182deb790298665390ab7d02466b00a1c21b658c73cf508ee03bac14d5058",
+      "sizeBytes": 7861,
+      "slug": "error-handling-hardening"
+    },
+    {
+      "exampleFile": "content/playbooks/feature-from-spec/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "e14d7b6d298f39a7142889a489578402d003efaa820b914bfcc18feca426ef8a",
+      "sizeBytes": 7412,
+      "slug": "feature-from-spec"
+    },
+    {
+      "exampleFile": "content/playbooks/frontend-ux-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "5b75a8e53e5f2f61a7e7291934dcd9cdc0a9e22922d41d02df0e0b04281a853d",
+      "sizeBytes": 7560,
+      "slug": "frontend-ux-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/gitea-best-practices/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "39f7102eeba9bd1868323ef265009330e1945fafdd25b968651ed59eb547f61f",
+      "sizeBytes": 6100,
+      "slug": "gitea-best-practices"
+    },
+    {
+      "exampleFile": "content/playbooks/gitignore-hygiene/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "5df9046dd7c90d2253fba50bf189a9c825c724cc31ec3e023bae4df212060e08",
+      "sizeBytes": 6940,
+      "slug": "gitignore-hygiene"
+    },
+    {
+      "exampleFile": "content/playbooks/health-readiness/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "e65a24daae6bf56064e54456acd8738e482eba3f18884453ad215c8021c7260a",
+      "sizeBytes": 7904,
+      "slug": "health-readiness"
+    },
+    {
+      "exampleFile": "content/playbooks/onboarding-documentation/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "2efd020a4164c2db41a501530f4e82b279d3e94787d2b01b4b11e70301210ffa",
+      "sizeBytes": 7437,
+      "slug": "onboarding-documentation"
+    },
+    {
+      "exampleFile": "content/playbooks/playwright-critical-flows/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "2ea865cafe830e01b198254c14a6bbbab24817396885c60ae713d18670068dc9",
+      "sizeBytes": 7489,
+      "slug": "playwright-critical-flows"
+    },
+    {
+      "exampleFile": "content/playbooks/production-readiness-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "ff916229b3cfae8cf2c39c748f7bad4a5a6b5187b93727a7b2347823f6b57187",
+      "sizeBytes": 7411,
+      "slug": "production-readiness-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/pull-request-template/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "1ea40457bc3d1492cf29eeb239e3bca5e2ceb044513155d7b866b93f41ff00f9",
+      "sizeBytes": 6393,
+      "slug": "pull-request-template"
+    },
+    {
+      "exampleFile": "content/playbooks/release-candidate-prep/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "9ac6bfb4c4b472d017242759b9c2fd68a859fd29c80f29c6a23206a87e01b2a1",
+      "sizeBytes": 9521,
+      "slug": "release-candidate-prep"
+    },
+    {
+      "exampleFile": "content/playbooks/release-notes/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "a71952eae7e6ad9cdd6f05ad64bb9efd5243579f73c45d971c1fb9fe0c7bb829",
+      "sizeBytes": 6267,
+      "slug": "release-notes"
+    },
+    {
+      "exampleFile": "content/playbooks/repository-cleanup/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "450edceb3ae2ce71bffc79c390a6850f98da3e52b5eabcf7f9edb37f0f81acba",
+      "sizeBytes": 6675,
+      "slug": "repository-cleanup"
+    },
+    {
+      "exampleFile": "content/playbooks/repository-health-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "cd95f265417f82550313c4b81cd0de63af258882d2b3e4bafed82bb0c92f05ac",
+      "sizeBytes": 6068,
+      "slug": "repository-health-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/repository-inventory/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "720e20f0d4e8630b3db7453844cdba3d1e5b6457d29f40bad6f3692a47515bd7",
+      "sizeBytes": 6415,
+      "slug": "repository-inventory"
+    },
+    {
+      "exampleFile": "content/playbooks/root-cause-bugfix/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "8389b948158cc35fa1716e170c9893bd3939dc3aaad9311971b6c267f835ae1b",
+      "sizeBytes": 6806,
+      "slug": "root-cause-bugfix"
+    },
+    {
+      "exampleFile": "content/playbooks/search-filter/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "9459c1063454d468fd40f9f476bb76f687469808ca7235a008f301aaa1fea2fb",
+      "sizeBytes": 8050,
+      "slug": "search-filter"
+    },
+    {
+      "exampleFile": "content/playbooks/secrets-exposure-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "0b0399ca190055fe94443a7ff4d2018f3a5f2c4a19ac1fe07b0850afd84739c7",
+      "sizeBytes": 6976,
+      "slug": "secrets-exposure-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/security-hygiene-audit/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "e90820c822cc116e7c1014b1aa2b2c72af4297830231bea5947473505cabc348",
+      "sizeBytes": 7357,
+      "slug": "security-hygiene-audit"
+    },
+    {
+      "exampleFile": "content/playbooks/unit-test-foundation/examples/minimal.yaml",
+      "generatorVersion": "1.0.0",
+      "playbookVersion": "1.0.0",
+      "repositoryProfileFile": "examples/repository-profiles/example-profile.yaml",
+      "sha256": "83352d3e51ba902cd07391cdbaf50bdd7220321be567cacc502412ad292d2a17",
+      "sizeBytes": 7456,
+      "slug": "unit-test-foundation"
+    }
+  ],
+  "generatorVersion": "1.0.0",
+  "schemaVersion": 1
+}

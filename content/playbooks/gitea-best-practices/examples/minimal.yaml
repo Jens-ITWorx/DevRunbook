@@ -1,0 +1,13 @@
+playbook:
+  slug: gitea-best-practices
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  governanceDepth:
+  - branches
+  - templates
+  - actions
+  - releases
+  teamWorkflow: ''
+  publicRepository: false

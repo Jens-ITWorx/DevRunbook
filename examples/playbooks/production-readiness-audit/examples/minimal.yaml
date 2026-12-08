@@ -1,0 +1,18 @@
+playbook:
+  slug: production-readiness-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: plan
+inputs:
+  targetEnvironment: Example value for Target environment
+  releaseCandidate: Example value for Release candidate
+  requiredDimensions:
+  - build
+  - tests
+  - security
+  - deployment
+  - migrations
+  - backup-restore
+  - observability
+  - documentation
+  riskTolerance: conservative

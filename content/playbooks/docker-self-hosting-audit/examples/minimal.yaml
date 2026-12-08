@@ -1,0 +1,9 @@
+playbook:
+  slug: docker-self-hosting-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  deploymentTarget: docker-compose
+  runtimeConstraints: ''
+repositoryProfile: examples/repository-profiles/example-profile.yaml

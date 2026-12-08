@@ -1,0 +1,9 @@
+playbook:
+  slug: build-failure-recovery
+  version: 1.0.0
+workMode: recovery
+autonomyLevel: verify
+inputs:
+  buildCommand: ''
+  failureOutput: Example failure output
+repositoryProfile: examples/repository-profiles/example-profile.yaml

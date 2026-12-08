@@ -1,0 +1,12 @@
+playbook:
+  slug: feature-from-spec
+  version: 1.0.0
+workMode: plan
+autonomyLevel: repair
+inputs:
+  functionalRequirements: Example value for Functional requirements
+  acceptanceCriteria:
+  - example
+  nonGoals: []
+  targetUsers: ''
+  migrationRequired: false

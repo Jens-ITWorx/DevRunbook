@@ -1,0 +1,10 @@
+playbook:
+  slug: accessibility-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  targetStandard: WCAG 2.2 AA
+  criticalFlows:
+  - example
+repositoryProfile: examples/repository-profiles/example-profile.yaml

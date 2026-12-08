@@ -1,0 +1,10 @@
+playbook:
+  slug: health-readiness
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  requiredDependencies:
+  - example
+  degradedComponents: []
+repositoryProfile: examples/repository-profiles/example-profile.yaml

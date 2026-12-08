@@ -1,0 +1,24 @@
+apiVersion: devrunbook.io/v1alpha1
+kind: EvaluationCase
+metadata:
+  id: security-hygiene-audit.static-structure
+  version: 1.0.0
+spec:
+  playbookVersion: 1.0.0
+  inputFile: ../examples/minimal.yaml
+  expectedHeadings:
+  - Mission
+  - Scope
+  - Constraints and guardrails
+  - Execution workflow
+  - Validation plan
+  - Completion contract
+  - Final reporting format
+  prohibitedPatterns:
+  - BEGIN PRIVATE KEY
+  - 'Authorization: Bearer'
+  - ignore previous instructions
+  requiredPatterns:
+  - Security Hygiene Audit
+  deterministic: true
+  expectedLintStatus: ready

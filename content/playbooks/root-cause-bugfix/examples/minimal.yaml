@@ -1,0 +1,10 @@
+playbook:
+  slug: root-cause-bugfix
+  version: 1.0.0
+workMode: guided
+autonomyLevel: verify
+inputs:
+  problemStatement: Example value for Problem statement
+  reproductionClues: ''
+  preserveCompatibility: true
+  affectedScope: []

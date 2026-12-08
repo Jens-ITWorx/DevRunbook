@@ -1,0 +1,9 @@
+playbook:
+  slug: release-notes
+  version: 1.0.0
+workMode: guided
+autonomyLevel: plan
+inputs:
+  releaseRange: Example release range
+  audience: operators-and-users
+repositoryProfile: examples/repository-profiles/example-profile.yaml

@@ -1,0 +1,9 @@
+playbook:
+  slug: agents-instructions
+  version: 1.0.0
+workMode: plan
+autonomyLevel: plan
+inputs:
+  instructionScope: layered
+  directoryOverrides: []
+repositoryProfile: examples/repository-profiles/example-profile.yaml

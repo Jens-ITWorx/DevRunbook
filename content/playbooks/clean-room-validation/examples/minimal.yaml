@@ -1,0 +1,9 @@
+playbook:
+  slug: clean-room-validation
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  targetPlatform: container
+  smokeFlow: Example smoke flow
+repositoryProfile: examples/repository-profiles/example-profile.yaml

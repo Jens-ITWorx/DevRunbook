@@ -1,0 +1,9 @@
+playbook:
+  slug: branch-protection-plan
+  version: 1.0.0
+workMode: plan
+autonomyLevel: plan
+inputs:
+  branchStrategy: trunk-with-feature-branches
+  teamModel: solo-with-agents
+repositoryProfile: examples/repository-profiles/example-profile.yaml

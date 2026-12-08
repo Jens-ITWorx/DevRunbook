@@ -1,0 +1,9 @@
+playbook:
+  slug: error-handling-hardening
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  targetFlow: Example target flow
+  errorPolicy: ''
+repositoryProfile: examples/repository-profiles/example-profile.yaml

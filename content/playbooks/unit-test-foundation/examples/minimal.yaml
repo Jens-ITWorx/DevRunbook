@@ -1,0 +1,10 @@
+playbook:
+  slug: unit-test-foundation
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  criticalModules:
+  - example
+  testFrameworkPreference: ''
+repositoryProfile: examples/repository-profiles/example-profile.yaml

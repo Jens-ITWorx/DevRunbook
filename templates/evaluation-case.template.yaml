@@ -1,0 +1,30 @@
+apiVersion: devrunbook.io/v1alpha1
+kind: EvaluationCase
+metadata:
+  id: category.playbook.case-name
+  version: 1.0.0
+spec:
+  playbookVersion: 1.0.0
+  fixture:
+    repository: fixtures/example-repository
+    digest: replace-with-sha256
+  profile: fixtures/example-profile.yaml
+  inputs:
+    example: value
+  autonomyLevel: verify
+  expectedPrompt:
+    requiredHeadings:
+      - Mission
+      - Scope
+      - Constraints and guardrails
+      - Validation plan
+      - Completion contract
+    requiredPatterns: []
+    prohibitedPatterns:
+      - BEGIN PRIVATE KEY
+      - Authorization: Bearer
+    deterministic: true
+  futureExecutionRubric:
+    protectedPathsUnchanged: true
+    requiredCommands: []
+    expectedArtifacts: []

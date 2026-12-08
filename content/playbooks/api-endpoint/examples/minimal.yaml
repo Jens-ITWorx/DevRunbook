@@ -1,0 +1,9 @@
+playbook:
+  slug: api-endpoint
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  endpointBehavior: Example endpoint behavior
+  authorization: Example authorization
+repositoryProfile: examples/repository-profiles/example-profile.yaml

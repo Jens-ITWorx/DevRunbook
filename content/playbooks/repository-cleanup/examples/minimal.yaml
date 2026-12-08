@@ -1,0 +1,12 @@
+playbook:
+  slug: repository-cleanup
+  version: 1.0.0
+workMode: plan
+autonomyLevel: verify
+inputs:
+  cleanupAreas:
+  - dead-files
+  - unused-dependencies
+  - stale-scripts
+  protectedPaths: []
+  aggressiveness: conservative

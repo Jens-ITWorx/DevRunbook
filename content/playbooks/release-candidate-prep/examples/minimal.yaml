@@ -1,0 +1,9 @@
+playbook:
+  slug: release-candidate-prep
+  version: 1.0.0
+workMode: execute
+autonomyLevel: repair
+inputs:
+  targetVersion: Example target version
+  releaseScope: Example release scope
+repositoryProfile: examples/repository-profiles/example-profile.yaml

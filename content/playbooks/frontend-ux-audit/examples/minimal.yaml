@@ -1,0 +1,13 @@
+playbook:
+  slug: frontend-ux-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  targetFlows:
+  - example
+  supportedViewports:
+  - mobile
+  - laptop
+  - desktop
+repositoryProfile: examples/repository-profiles/example-profile.yaml

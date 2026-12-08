@@ -1,0 +1,7 @@
+playbook:
+  slug: ${slug}
+  version: 0.1.0
+workMode: plan
+autonomyLevel: plan
+inputs:
+  taskContext: ${A representative non-sensitive task description.}

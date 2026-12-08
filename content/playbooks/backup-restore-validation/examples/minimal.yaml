@@ -1,0 +1,9 @@
+playbook:
+  slug: backup-restore-validation
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  deploymentTarget: docker-compose
+  recoveryObjectives: Example recovery objectives
+repositoryProfile: examples/repository-profiles/example-profile.yaml

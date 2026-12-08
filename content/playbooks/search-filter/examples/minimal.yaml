@@ -1,0 +1,11 @@
+playbook:
+  slug: search-filter
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  searchFields:
+  - example
+  filterDimensions:
+  - example
+repositoryProfile: examples/repository-profiles/example-profile.yaml

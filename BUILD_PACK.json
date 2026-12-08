@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "DevRunbook Autonomous Build Pack",
+  "workingProductName": "DevRunbook",
+  "version": "1.2.0",
+  "releaseDate": "2026-07-27",
+  "status": "implementation-contract",
+  "publishablePlaybookPackages": 28,
+  "normativeExamplePackages": 6,
+  "roadmapCatalogEntries": 72,
+  "jsonSchemas": 9,
+  "minimumPythonVersion": "3.11",
+  "canonicalValidator": "scripts/validate_pack.py",
+  "canonicalArchiveBuilder": "scripts/build_archive.py",
+  "license": "MIT",
+  "goldenRenderedPrompts": 28,
+  "codexNativeExecutionProtocol": true,
+  "releaseEvidenceRequirements": 68
+}

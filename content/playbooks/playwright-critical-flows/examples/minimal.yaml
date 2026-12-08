@@ -1,0 +1,11 @@
+playbook:
+  slug: playwright-critical-flows
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  criticalFlows:
+  - example
+  browserTargets:
+  - chromium
+repositoryProfile: examples/repository-profiles/example-profile.yaml

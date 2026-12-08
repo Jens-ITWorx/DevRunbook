@@ -1,0 +1,61 @@
+{
+  "name": "devrunbook",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@>=1.0.0 <1.1.18": "1.1.18",
+      "brace-expansion@>=2.0.0 <2.1.4": "2.1.4",
+      "brace-expansion@>=5.0.0 <5.0.9": "5.0.9",
+      "esbuild@0.18.20": "0.25.12",
+      "fast-uri@>=3.0.0 <3.1.7": "3.1.7",
+      "js-yaml@>=4.0.0 <4.3.1": "4.3.1",
+      "nanoid@3.3.16": "3.3.18",
+      "postcss@8.4.31": "8.5.23",
+      "sharp@0.35.3": "0.35.4"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "check:runtime": "node scripts/check-runtime.mjs --require-package-manager",
+    "content:import": "pnpm --filter @devrunbook/content content:import",
+    "content:validate": "node scripts/run-python.mjs scripts/validate_pack.py",
+    "db:generate": "pnpm --filter @devrunbook/db db:generate",
+    "db:migrate": "pnpm --filter @devrunbook/db db:migrate",
+    "db:status": "pnpm --filter @devrunbook/db db:status",
+    "dev": "turbo run dev --parallel",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint",
+    "release:benchmark": "pnpm --filter @devrunbook/db exec tsx ../../scripts/release/performance-benchmark.mts",
+    "release:migration-preflight": "pnpm --filter @devrunbook/db exec tsx ../../scripts/release/migration-preflight.mts",
+    "spec:compose": "node scripts/run-python.mjs scripts/reference_compose.py --check",
+    "test": "turbo run test",
+    "test:e2e": "playwright test",
+    "test:integration": "node scripts/run-integration-tests.mjs",
+    "test:security": "vitest run --config vitest.security.config.ts",
+    "typecheck": "turbo run typecheck",
+    "validate:m0-persistence": "pnpm --filter @devrunbook/db exec tsx ../../scripts/validate_m0_persistence.mts",
+    "verify": "pnpm check:runtime && pnpm format:check && pnpm -r --workspace-concurrency=4 --if-present run lint && pnpm -r --workspace-concurrency=4 --if-present run typecheck && pnpm -r --workspace-concurrency=2 --if-present run test && pnpm content:validate && pnpm spec:compose && pnpm -r --workspace-concurrency=2 --if-present run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.62.0",
+    "@types/node": "24.13.3",
+    "@typescript-eslint/eslint-plugin": "8.52.0",
+    "@typescript-eslint/parser": "8.52.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.2.12",
+    "globals": "16.5.0",
+    "prettier": "3.9.6",
+    "turbo": "2.10.7",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10",
+    "yaml": "2.9.0"
+  }
+}

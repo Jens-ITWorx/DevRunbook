@@ -1,0 +1,9 @@
+playbook:
+  slug: gitignore-hygiene
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  runtimePaths: []
+  requiredExamples: []
+repositoryProfile: examples/repository-profiles/example-profile.yaml

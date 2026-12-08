@@ -1,0 +1,9 @@
+playbook:
+  slug: secrets-exposure-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  scope: Example scope
+  redactionPolicy: mask-all-values
+repositoryProfile: examples/repository-profiles/example-profile.yaml

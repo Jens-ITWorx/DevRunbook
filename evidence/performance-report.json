@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "releaseCommit": "2e4d5d2",
+  "measuredAt": "2026-07-27T13:30:00Z",
+  "environment": {
+    "host": "Unraid validation server",
+    "node": "24",
+    "postgresql": "17.9",
+    "architecture": "linux/amd64"
+  },
+  "dataset": {
+    "playbookIdentities": 1000,
+    "versionsPerIdentity": 10,
+    "totalVersions": 10000,
+    "iterations": 30
+  },
+  "resultsMilliseconds": {
+    "searchP95": 241.913,
+    "searchTargetP95": 500,
+    "detailP95": 24.469,
+    "detailTargetP95": 400
+  },
+  "outcome": "passed",
+  "command": "pnpm release:benchmark --seed-and-benchmark --iterations=30",
+  "notes": "Executed against an isolated, explicitly acknowledged benchmark database. The disposable database and container resources were removed after recording results."
+}

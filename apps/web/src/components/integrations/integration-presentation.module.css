@@ -1,0 +1,307 @@
+.page {
+  width: min(100%, 92rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+.header,
+.sectionHeading,
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.header p:not(.eyebrow),
+.lead,
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.header p:not(.eyebrow) {
+  max-width: 50rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryAction {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.secondaryAction {
+  color: var(--ink);
+  background: var(--panel-raised);
+}
+
+.primaryAction:disabled,
+.secondaryAction:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.grid,
+.capabilityGrid,
+.repositoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card,
+.panel,
+.statePanel,
+.form {
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card {
+  display: flex;
+  min-height: 17rem;
+  flex-direction: column;
+}
+
+.card h2,
+.card h3,
+.panel h2,
+.statePanel h2 {
+  margin: 0.35rem 0 0.75rem;
+}
+
+.cardLink {
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.32rem 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.badge[data-tone='positive'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.badge[data-tone='warning'] {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+}
+
+.badge[data-tone='danger'] {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+}
+
+.facts {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.statePanel {
+  margin-bottom: 1.25rem;
+}
+
+.statePanel[data-tone='warning'] {
+  border-color: color-mix(in srgb, var(--warning) 45%, var(--line));
+}
+
+.statePanel[data-tone='danger'] {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+
+.statePanel[data-tone='positive'] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.section {
+  margin-top: 1.5rem;
+}
+
+.sectionHeading {
+  align-items: end;
+  margin-bottom: 0.85rem;
+}
+
+.sectionHeading h2 {
+  margin: 0.3rem 0 0;
+}
+
+.form {
+  display: grid;
+  max-width: 52rem;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label,
+.fieldset legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.field input {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  font: inherit;
+}
+
+.field small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.formActions,
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 0.75rem;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.65rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.choice input {
+  grid-row: 1 / span 2;
+  margin-top: 0.2rem;
+}
+
+.choice small {
+  color: var(--muted);
+}
+
+.warningList {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 52rem) {
+  .header,
+  .sectionHeading,
+  .cardHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .facts div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .facts dd {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .secondaryAction,
+  .cardLink {
+    scroll-behavior: auto;
+  }
+}

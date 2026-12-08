@@ -1,0 +1,9 @@
+playbook:
+  slug: repository-health-audit
+  version: 1.0.0
+workMode: inspect
+autonomyLevel: diagnose
+inputs:
+  auditDepth: standard
+  focusAreas: []
+  excludedPaths: []

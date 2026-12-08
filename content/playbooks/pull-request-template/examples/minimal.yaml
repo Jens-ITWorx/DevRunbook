@@ -1,0 +1,10 @@
+playbook:
+  slug: pull-request-template
+  version: 1.0.0
+workMode: execute
+autonomyLevel: verify
+inputs:
+  requiredChecks:
+  - example
+  riskAreas: []
+repositoryProfile: examples/repository-profiles/example-profile.yaml
