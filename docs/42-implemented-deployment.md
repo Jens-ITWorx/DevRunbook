@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Milestone 0 provides one multi-stage `Dockerfile`, a hardened production Compose reference, a Compose Watch development reference, and GitHub Actions gates. The production path was built and exercised on Unraid 7.2 with Docker 27.5.1 and Compose 2.40.3. Image build, container health, database degradation/recovery, migration replay, persisted restart, and backup/restore evidence are recorded in `docs/43-milestone-zero-host-validation.md`.
+Milestone 0 provides one multi-stage `Dockerfile`, a hardened production Compose reference, a Compose Watch development reference, and GitHub Actions gates. The production path was built and exercised on Unraid 7.2 with Docker 27.5.1 and Compose 2.40.3. Image build, container health, database degradation/recovery, migration replay, persisted restart, and backup/restore evidence were recorded during the private host validation.
 
 ## Pinned runtime images
 
