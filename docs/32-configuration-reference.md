@@ -111,4 +111,4 @@ Reference defaults:
 
 ## Environment example
 
-`config/env.example` is a non-secret template. Codex must copy its fields into the implemented root `.env.example` and keep it synchronized with typed configuration tests.
+`config/env.example` is a non-secret template. The implementation copies its fields into the implemented root `.env.example` and keep it synchronized with typed configuration tests.

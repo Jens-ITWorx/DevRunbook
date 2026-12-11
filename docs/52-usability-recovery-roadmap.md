@@ -9,8 +9,8 @@ next product release. Earlier security, integrity and deterministic rendering
 contracts remain mandatory.
 
 The release is outcome-gated. A phase is complete only after its checks run on
-the Unraid deployment candidate and its evidence is recorded in
-`CURRENT_STATE.md`.
+the Unraid deployment candidate and its evidence is recorded in the
+release notes.
 
 ## Baseline findings
 

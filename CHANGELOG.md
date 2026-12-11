@@ -1,4 +1,4 @@
-# Build-pack changelog
+# Changelog
 
 ## DevRunbook 0.1.0-rc.1 — 2026-07-27
 
@@ -36,15 +36,11 @@ layer; audit pruning is manual; release evidence covers `linux/amd64`.
 
 ## 1.2.0 — 2026-07-27
 
-- Added `START_HERE_CODEX.md` with an exact operator workflow for the Codex app, CLI and IDE extension.
-- Added `CODEX_EXECUTION_PROTOCOL.md` governing the lead thread, subagents, worktrees, browser verification, progress evidence and resume behavior.
-- Added a current Codex-native workflow reference covering layered AGENTS.md guidance, skills/plugins, MCP, subagents, worktrees, browser use, automations and web research.
 - Added an executable offline reference composer and 28 byte-stable golden rendered prompt fixtures.
-- Added a schema and manifest for golden prompt fixtures and extended build-pack validation to verify them.
+- Added a schema and manifest for golden prompt fixtures and extended specification validation to verify them.
 - Added an exact bootstrap repository contract, root commands and first vertical-slice architectural proof.
 - Added a schema-validated, pre-populated 68-requirement final release evidence matrix.
 - Selected Better Auth as the preferred self-hosted authentication implementation, subject to Milestone 0 compatibility verification.
-- Strengthened the master prompt, milestone gates, state baseline and pack review for a lower-ambiguity autonomous implementation start.
 
 ## 1.1.0
 

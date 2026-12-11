@@ -7,7 +7,7 @@ Likelihood and impact use Low, Medium or High. Release-blocking risks remain ope
 | ID | Risk | Likelihood | Impact | Mitigation and evidence | Release gate |
 |---|---|---|---|---|---|
 | R-001 | Platform becomes a static prompt gallery | Medium | High | Composer, profiles, provenance and deterministic export are mandatory before release | Core composer acceptance |
-| R-002 | Codex invents architecture due to underspecified build pack | Medium | High | Implementation defaults, reference SQL, OpenAPI, screen states and traceability | Milestone 0 architecture review |
+| R-002 | Implementation invents architecture due to an underspecified contract | Medium | High | Implementation defaults, reference SQL, OpenAPI, screen states and traceability | Milestone 0 architecture review |
 | R-003 | Catalog size is overstated by unfinished content | Medium | High | Only 28 P0 packages are publishable; P1/P2 remain labeled backlog | Catalog cross-validation |
 | R-004 | Free-text conditions lead to unsafe dynamic evaluation | Medium | High | Declarative condition AST; no eval or template helpers | Condition parser/security tests |
 | R-005 | Prompt output changes across platforms | Medium | High | RFC 8785 canonicalization, normalized text and property tests | Cross-platform digest fixtures |
@@ -35,6 +35,6 @@ Likelihood and impact use Low, Medium or High. Release-blocking risks remain ope
 ## Review cadence
 
 - review at the end of every milestone;
-- add risks discovered during implementation instead of hiding them in `CURRENT_STATE.md`;
+- add risks discovered during implementation instead of leaving them in release notes only;
 - close only with evidence;
 - accepted risks include owner, reason, review date and compensating controls.

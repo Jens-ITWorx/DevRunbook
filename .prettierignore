@@ -4,7 +4,6 @@ coverage
 dist
 node_modules
 .pnpm-store
-PACK_MANIFEST.sha256
 examples/rendered-prompts
 /adr
 /api
@@ -17,8 +16,6 @@ examples/rendered-prompts
 /schemas
 /templates
 *.md
-BUILD_PACK.json
-FILE_INDEX.txt
 apps/web/next-env.d.ts
 pnpm-lock.yaml
 packages/db/migrations/meta

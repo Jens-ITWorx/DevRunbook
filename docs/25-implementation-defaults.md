@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document removes routine ambiguity for autonomous implementation. Codex may choose compatible current stable versions, but it should not substitute a materially different architecture without recording an ADR and proving that all acceptance criteria remain satisfied.
+This document removes routine ambiguity during implementation. Contributors may choose compatible current stable versions, but it should not substitute a materially different architecture without recording an ADR and proving that all acceptance criteria remain satisfied.
 
 ## Workspace and package management
 

@@ -23,9 +23,14 @@ fi
 mkdir -p "$OUTPUT_DIR"
 git -C "$ROOT_DIR" archive --format=tar HEAD | tar -xf - -C "$OUTPUT_DIR"
 
-# Production deployment is private operational policy, not public source.
-rm -f "$OUTPUT_DIR/.gitea/workflows/unraid-deploy.yml"
-rm -f "$OUTPUT_DIR/.gitea/workflows/public-source-sync.yml"
+# Local assistant instructions and agent state never belong in public source.
+for agent_path in AGENTS.md AGENTS.override.md CLAUDE.md CLAUDE.local.md GEMINI.md \
+  .claude .codex .cursor; do
+  if [ -e "$OUTPUT_DIR/$agent_path" ]; then
+    echo "Agent-specific file found in public export: $agent_path" >&2
+    exit 1
+  fi
+done
 
 for forbidden in \
   '.env' '*.pem' '*.key' '*.p12' '*.pfx' '*.db' '*.sqlite' '*.sqlite3' \
@@ -36,9 +41,19 @@ for forbidden in \
   fi
 done
 
-if grep -RIlE --exclude='export-public-source.sh' \
-  '192\.168\.10\.150|NuklearRabbit|C:\\Users\\Jens' "$OUTPUT_DIR" >/dev/null; then
-  echo "Private deployment marker found in public export." >&2
+# Operator-specific markers (hostnames, LAN addresses, account names) live in an
+# untracked, newline-separated pattern file so they are never published here.
+DENY_FILE="${PUBLIC_EXPORT_DENYLIST:-$ROOT_DIR/.public-export-deny}"
+if [ -f "$DENY_FILE" ]; then
+  if grep -RIlE --exclude='export-public-source.sh' -f "$DENY_FILE" "$OUTPUT_DIR" >/dev/null; then
+    echo "Private deployment marker found in public export." >&2
+    exit 1
+  fi
+else
+  echo "Warning: no marker denylist at $DENY_FILE; private marker scan skipped." >&2
+fi
+if grep -RIlE --exclude='export-public-source.sh' '[A-Z]:\\Users\\[A-Za-z]' "$OUTPUT_DIR" >/dev/null; then
+  echo "Local Windows user path found in public export." >&2
   exit 1
 fi
 if find "$OUTPUT_DIR" -type f -size +10M -print -quit | grep -q .; then

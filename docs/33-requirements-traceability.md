@@ -98,7 +98,7 @@ these proven foundations:
 
 | Requirement area | Milestone 1 foundation | Durable evidence |
 | --- | --- | --- |
-| Library indexing, search and deprecation | Immutable indexed versions, lifecycle-aware current recommendation, typed search and combined filters. | `packages/db/src/playbooks/playbook-catalog.test.ts`, PostgreSQL integration and `docs/44-milestone-one-package-ingestion.md` |
+| Library indexing, search and deprecation | Immutable indexed versions, lifecycle-aware current recommendation, typed search and combined filters. | `packages/db/src/playbooks/playbook-catalog.test.ts`, PostgreSQL integration tests |
 | Playbook detail and version evidence | Current manifest/template/quality plus full version history and exact-version API reads. | catalog unit tests, live detail/exact-version API and browser detail evidence |
 | Package structural and semantic validation | Canonical schema and semantic validator with actionable structured issues. | `packages/content/src/index.test.ts`, pack validator and seed-catalog cross-check |
 
@@ -110,9 +110,8 @@ prove private package import and Prompt Lab validation flows.
 
 Milestone 2 completes the library search, filter, sort, URL-state, match-reason
 and deprecation requirements plus the first six detail requirements for the
-authenticated runtime catalog. Durable evidence is recorded in
-`docs/45-milestone-two-library-explorer.md`, the catalog/API unit suites and the
-23-pass production Playwright matrix at commit `3397226`.
+authenticated runtime catalog. Evidence consists of the catalog/API unit suites
+and the production Playwright matrix.
 
 The first library requirement remains partial until private package
 authoring/import is proven. The sixth library requirement remains partial:
@@ -123,7 +122,7 @@ portions are not accepted exceptions and remain in the final acceptance matrix.
 
 ## Milestone exit rule
 
-At the end of each milestone, `CURRENT_STATE.md` must list the requirement IDs completed and the exact test or browser evidence. A requirement with only partial implementation remains open. Accepted exceptions need an owner, rationale, expiry/review date and impact.
+At the end of each milestone, the release notes must list the requirement IDs completed and the exact test or browser evidence. A requirement with only partial implementation remains open. Accepted exceptions need an owner, rationale, expiry/review date and impact.
 
 ## Final release matrix
 

@@ -3,7 +3,7 @@
 ## Supported state
 
 DevRunbook is a self-hosted application and its deployment manifests, web
-service, worker, database schema, import boundaries and build-pack contracts are
+service, worker, database schema, import boundaries and specification contracts are
 in scope. Until a stable release is tagged, security fixes target the latest
 commit on the canonical `main` branch. After stable releases begin, this section
 will list the supported version series explicitly.

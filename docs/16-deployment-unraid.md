@@ -97,11 +97,27 @@ The encryption key must be backed up separately and securely. Without it, encryp
 7. verify health, catalog, profiles, historical runs and one artifact digest;
 8. test an integration connection without exposing token.
 
+## Deploy route
+
+Deployment is a local Docker Compose operation without an external delivery
+controller, webhook or registry. `docker-compose.yml` builds the PostgreSQL,
+migration, web and worker images from the checkout and reads `.env`:
+
+```sh
+cp .env.example .env   # fill in the secrets and PUBLIC_BASE_URL
+docker compose -p devrunbook --env-file .env up -d --build
+```
+
+On Unraid add `-f unraid/docker-compose.unraid.yml` (or set
+`COMPOSE_FILE=docker-compose.yml:unraid/docker-compose.unraid.yml`) for the
+appdata bind mounts. See `docs/42-implemented-deployment.md` and
+`docs/operator-guide.md` for the exact commands.
+
 ## Upgrade
 
 - read release notes;
 - create database and artifact backup;
-- pull images;
+- `git pull` the release and build the images with `docker compose build`;
 - run migration preflight;
 - apply migrations according to policy;
 - start services;

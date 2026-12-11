@@ -55,7 +55,7 @@ The root `package.json` must expose stable operator and CI commands:
 - `pnpm content:import`
 - `pnpm verify`
 
-`pnpm verify` is the local release-oriented aggregate and must include formatting check, lint, typecheck, unit tests, build-pack validation and production build. Integration, browser and security suites may remain separate where they require services, but CI and release gates must run them.
+`pnpm verify` is the local release-oriented aggregate and must include formatting check, lint, typecheck, unit tests, specification contract validation and production build. Integration, browser and security suites may remain separate where they require services, but CI and release gates must run them.
 
 ## Required baseline files
 

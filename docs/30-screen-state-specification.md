@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document supplements the information architecture with mandatory screen behavior. Codex may exercise visual creativity, but it must not omit state handling, provenance, keyboard access or risk communication.
+This document supplements the information architecture with mandatory screen behavior. Implementations may exercise visual creativity, but it must not omit state handling, provenance, keyboard access or risk communication.
 
 ## Global application shell
 

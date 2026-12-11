@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The prose composition specification defines behavior, but an autonomous implementation also needs byte-level examples. `scripts/reference_compose.py` is a small offline specification implementation that renders every P0 minimal example into canonical Markdown.
+The prose composition specification defines behavior, but an independent implementation also needs byte-level examples. `scripts/reference_compose.py` is a small offline specification implementation that renders every P0 minimal example into canonical Markdown.
 
 It is not production application code. The TypeScript composer may use a different architecture, but it must reproduce the fixture contract or deliberately version the contract with migration and snapshot updates.
 

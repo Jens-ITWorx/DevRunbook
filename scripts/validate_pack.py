@@ -28,8 +28,7 @@ NORMATIVE_EXAMPLES = {
     "production-readiness-audit",
 }
 REQUIRED_DOCS = [
-    "README.md", "START_HERE_CODEX.md", "CODEX_EXECUTION_PROTOCOL.md", "AGENTS.md", "CODEX_MASTER_PROMPT.md", "IMPLEMENTATION_PLAN.md",
-    "CURRENT_STATE.md", "DECISIONS.md", "PACK_REVIEW.md", "CHANGELOG.md",
+    "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/decision-log.md",
     *[f"docs/{i:02d}-{name}.md" for i, name in [
         (0,"product-vision"),(1,"product-requirements"),(2,"personas-and-jobs"),(3,"information-architecture"),
         (4,"ux-design-system"),(5,"domain-model"),(6,"technical-architecture"),(7,"playbook-package-spec"),
@@ -40,8 +39,8 @@ REQUIRED_DOCS = [
         (25,"implementation-defaults"),(26,"authentication-authorization"),(27,"database-reference"),
         (28,"conditions-and-policy-dsl"),(29,"package-integrity-canonicalization"),(30,"screen-state-specification"),
         (31,"first-run-and-instance-lifecycle"),(32,"configuration-reference"),(33,"requirements-traceability"),
-        (34,"risk-register"),(35,"glossary"),(36,"seed-content-delivery"),(37,"build-pack-tooling"),
-        (38,"codex-native-build-workflow"),(39,"reference-composer-and-golden-fixtures"),(40,"bootstrap-repository-contract"),
+        (34,"risk-register"),(35,"glossary"),(36,"seed-content-delivery"),
+        (39,"reference-composer-and-golden-fixtures"),(40,"bootstrap-repository-contract"),
         (41,"release-evidence-contract")
     ]],
 ]
@@ -60,8 +59,8 @@ REQUIRED_SQL_TABLES = {
     "evaluation_cases", "evaluation_results", "jobs", "audit_events",
 }
 REQUIRED_SUPPORT_FILES = {
-    "BUILD_PACK.json", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "api/openapi.yaml", "database/reference-schema.sql",
-    "config/env.example", "scripts/requirements-validate.txt", "scripts/build_archive.py", "scripts/verify_archive.py",
+    "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "api/openapi.yaml", "database/reference-schema.sql",
+    "config/env.example", "scripts/requirements-validate.txt",
     "scripts/reference_compose.py", "schemas/rendered-prompt-manifest.schema.json",
     "schemas/release-evidence.schema.json", "templates/release-evidence.template.json",
 }
@@ -72,23 +71,11 @@ DEVELOPMENT_EXCLUDED_PARTS = {
 }
 
 
-def is_development_tree() -> bool:
-    """Return whether the extracted specification has been bootstrapped.
-
-    Docker build contexts intentionally exclude `.git`, so Git metadata alone
-    cannot distinguish the mutable implementation tree from the immutable v1.2
-    source archive. The workspace file is part of the mandatory bootstrap
-    contract and did not exist in that archive.
-    """
-    return (ROOT / ".git").is_dir() or (ROOT / "pnpm-workspace.yaml").is_file()
-
-
 def repository_files(pattern: str = "*") -> Iterable[Path]:
     """Yield source-controlled candidates without traversing implementation outputs.
 
-    The archive integrity manifest is evidence for the extracted build pack. Once a
-    Git repository exists, implementation files and generated dependency trees are
-    expected and must not turn contract validation into a full-disk scan.
+    Generated dependency trees and build outputs are skipped so contract
+    validation never turns into a full-disk scan.
     """
     for directory, child_directories, filenames in os.walk(ROOT):
         child_directories[:] = [
@@ -566,81 +553,6 @@ def validate_sql(errors: list[str]) -> None:
 
 
 
-def validate_build_metadata(errors: list[str]) -> None:
-    path = ROOT / "BUILD_PACK.json"
-    try:
-        data = load_json(path)
-    except Exception as exc:  # noqa: BLE001
-        add(errors, f"Invalid BUILD_PACK.json: {exc}")
-        return
-    expected = {
-        "schemaVersion": 1,
-        "version": "1.2.0",
-        "status": "implementation-contract",
-        "publishablePlaybookPackages": PUBLISHABLE_P0_COUNT,
-        "normativeExamplePackages": len(NORMATIVE_EXAMPLES),
-        "roadmapCatalogEntries": CATALOG_COUNT,
-        "jsonSchemas": 9,
-        "goldenRenderedPrompts": GOLDEN_PROMPT_COUNT,
-        "releaseEvidenceRequirements": 68,
-        "codexNativeExecutionProtocol": True,
-        "minimumPythonVersion": "3.11",
-        "canonicalValidator": "scripts/validate_pack.py",
-        "canonicalArchiveBuilder": "scripts/build_archive.py",
-        "license": "MIT",
-    }
-    for key, value in expected.items():
-        if data.get(key) != value:
-            add(errors, f"BUILD_PACK.json {key} mismatch: {data.get(key)!r} != {value!r}")
-    if data.get("releaseDate") != "2026-07-27":
-        add(errors, "BUILD_PACK.json releaseDate must be 2026-07-27 for v1.2.0")
-
-
-def validate_integrity_files(errors: list[str]) -> None:
-    index_path = ROOT / "FILE_INDEX.txt"
-    manifest_path = ROOT / "PACK_MANIFEST.sha256"
-    if not index_path.exists() and not manifest_path.exists():
-        return
-    if not index_path.is_file() or not manifest_path.is_file():
-        add(errors, "FILE_INDEX.txt and PACK_MANIFEST.sha256 must either both exist or both be absent")
-        return
-    if is_development_tree():
-        # The original archive digest was verified before repository initialization.
-        # Mutable state/docs and implementation files intentionally diverge afterward.
-        return
-    actual_files: set[str] = set()
-    for path in repository_files():
-        if path.is_symlink():
-            add(errors, f"Symlink included in build pack: {path.relative_to(ROOT)}")
-        elif path.is_file():
-            actual_files.add(path.relative_to(ROOT).as_posix())
-    index = {line for line in index_path.read_text(encoding="utf-8").splitlines() if line}
-    if index != actual_files:
-        add(errors, f"FILE_INDEX mismatch; missing={sorted(index - actual_files)}, extra={sorted(actual_files - index)}")
-    manifest: dict[str, str] = {}
-    for number, line in enumerate(manifest_path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        try:
-            digest, relative = line.split("  ", 1)
-        except ValueError:
-            add(errors, f"PACK_MANIFEST invalid line {number}")
-            continue
-        if not re.fullmatch(r"[0-9a-f]{64}", digest):
-            add(errors, f"PACK_MANIFEST invalid SHA-256 at line {number}")
-        if relative in manifest:
-            add(errors, f"PACK_MANIFEST duplicate path {relative}")
-        manifest[relative] = digest
-    expected = actual_files - {"PACK_MANIFEST.sha256"}
-    if set(manifest) != expected:
-        add(errors, f"PACK_MANIFEST path mismatch; missing={sorted(expected - set(manifest))}, extra={sorted(set(manifest) - expected)}")
-    for relative, expected_digest in manifest.items():
-        path = ROOT / relative
-        if path.is_file():
-            actual = hashlib.sha256(path.read_bytes()).hexdigest()
-            if actual != expected_digest:
-                add(errors, f"PACK_MANIFEST checksum mismatch for {relative}")
-
 
 def validate_docs_and_secrets(errors: list[str]) -> None:
     for relative in sorted(REQUIRED_SUPPORT_FILES):
@@ -652,7 +564,7 @@ def validate_docs_and_secrets(errors: list[str]) -> None:
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             add(errors, f"Missing or empty required document: {relative}")
     # Backtick references to package-local paths and top-level contracts.
-    ref_pattern = re.compile(r"`((?:docs|schemas|templates|api|catalog|database|config|examples|scripts|adr|content)/[^`\n]+|(?:README|START_HERE_CODEX|CODEX_EXECUTION_PROTOCOL|AGENTS|CURRENT_STATE|DECISIONS|IMPLEMENTATION_PLAN|CODEX_MASTER_PROMPT|PACK_REVIEW|CHANGELOG)\.md)`")
+    ref_pattern = re.compile(r"`((?:docs|schemas|templates|api|catalog|database|config|examples|scripts|adr|content)/[^`\n]+|(?:README|CHANGELOG|CONTRIBUTING|SECURITY)\.md)`")
     for md in repository_files("*.md"):
         text = md.read_text(encoding="utf-8")
         for ref in ref_pattern.findall(text):
@@ -698,17 +610,15 @@ def main() -> int:
     validate_golden_prompts(schemas["rendered-prompt-manifest"], content, errors)
     validate_openapi(errors)
     validate_sql(errors)
-    validate_build_metadata(errors)
-    validate_integrity_files(errors)
     validate_docs_and_secrets(errors)
 
     if errors:
-        print("DevRunbook build-pack validation FAILED\n")
+        print("DevRunbook specification validation FAILED\n")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print("DevRunbook build-pack validation PASSED")
+    print("DevRunbook specification validation PASSED")
     print(f"- Publishable P0 packages: {len(content)}")
     print(f"- Normative example packages: {len(examples)}")
     print(f"- Roadmap catalog entries: {CATALOG_COUNT}")
@@ -716,10 +626,6 @@ def main() -> int:
     print("- Cross-file identity, package inventory and evaluation references: valid")
     print("- Example profile, Run Pack, 28 golden prompts and 68-item release evidence template: valid")
     print("- OpenAPI, reference SQL, documents, support files and secret guards: valid")
-    if is_development_tree():
-        print("- Embedded archive checksums: pre-initialization evidence retained; development tree excluded")
-    else:
-        print("- Embedded file index and checksums: valid when present")
     return 0
 
 

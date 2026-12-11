@@ -21,5 +21,4 @@ __pycache__
 !.env.example
 artifacts
 volumes
-FINAL_HANDOFF.md
 release-evidence.json

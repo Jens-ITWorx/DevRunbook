@@ -185,4 +185,4 @@ Mandatory:
 - migration test;
 - container health test;
 - no unexplained skipped critical test;
-- `CURRENT_STATE.md` and release notes updated.
+- `CHANGELOG.md` and release notes updated.

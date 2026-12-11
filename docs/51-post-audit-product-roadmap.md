@@ -65,7 +65,7 @@ Scope:
 - align local, CI and container Node/pnpm contracts;
 - move tooling out of production dependencies where applicable and upgrade,
   override or formally govern the transitive `esbuild` advisory;
-- reconcile `CURRENT_STATE.md` with the existing Milestone 8 evidence.
+- reconcile the release notes with the existing Milestone 8 evidence.
 
 Exit gate:
 
@@ -284,8 +284,8 @@ Scope and gate:
 - re-audit the project + task journey with a non-technical fixture;
 - reconcile every audit finding and acceptance criterion to evidence, limitation
   or accepted exception;
-- update `CURRENT_STATE.md`, machine-readable evidence, `FINAL_HANDOFF.md`,
-  release notes and operator docs;
+- update machine-readable evidence, `CHANGELOG.md`, release notes and
+  operator docs;
 - require the targets in this document, no unexplained skipped critical tests,
   no unresolved critical/high product security finding and no blocking
   beginner-flow/accessibility/operations defect;
@@ -352,8 +352,7 @@ verified isolation, budget and teardown design.
 
 ## Delivery discipline
 
-Every phase follows `CODEX_EXECUTION_PROTOCOL.md`, updates `CURRENT_STATE.md` and
-links audit/requirement IDs to evidence. User-facing phases require browser
+Every phase updates the changelog and links audit/requirement IDs to evidence. User-facing phases require browser
 verification. Schema, package, catalog, API, fixture or composer changes require
 pack validation and the reference-composer check before and after. Golden bytes
 change only through an explicit compatibility decision and source regeneration.

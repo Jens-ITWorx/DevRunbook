@@ -2,13 +2,13 @@
 
 ## Purpose
 
-A release decision must be independently reviewable. Codex must not replace evidence with a narrative claim that the application is complete.
+A release decision must be independently reviewable. Contributors must not replace evidence with a narrative claim that the application is complete.
 
 ## Canonical artifact
 
 The final implementation creates `release-evidence.json` from `templates/release-evidence.template.json` and validates it against `schemas/release-evidence.schema.json`.
 
-The template contains every requirement ID from document 33 exactly once. During implementation, Codex updates status and evidence rather than deleting inconvenient requirements.
+The template contains every requirement ID from document 33 exactly once. During implementation, contributors update status and evidence rather than deleting inconvenient requirements.
 
 ## Status rules
 
@@ -37,7 +37,7 @@ The summary counts must equal the requirement statuses. Overall status can be `p
 
 At minimum the final matrix records:
 
-- build-pack validation;
+- specification contract validation;
 - formatting, lint and typecheck;
 - unit, integration, contract, security and browser suites;
 - production build and container health;

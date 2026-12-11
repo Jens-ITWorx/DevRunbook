@@ -117,7 +117,7 @@ The job must support cancellation, per-step timeouts, rate-limit handling and sa
 - a PostgreSQL-backed job table and worker polling/notification mechanism;
 - object artifacts on local disk in MVP, behind a storage port for future S3-compatible support.
 
-During Milestone 0, Codex must verify current stable package compatibility before selecting exact versions. It may not replace the architecture or prohibited-technology boundaries merely because another starter template is familiar.
+During Milestone 0, the implementation had to verify current stable package compatibility before selecting exact versions. It may not replace the architecture or prohibited-technology boundaries merely because another starter template is familiar.
 
 ## API style
 
